@@ -1,0 +1,11 @@
+{
+  "networks": [
+    {
+      "name": "kingmoi_store"
+    }
+  ],
+  "actions": {
+    "version": 1,
+    "module": "./bridge-actions.js"
+  }
+}

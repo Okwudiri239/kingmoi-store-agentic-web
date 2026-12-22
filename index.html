@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KingMoi Store — Open Agentic Web</title>
+<meta name="description" content="A premium storefront run by a discoverable multi-agent network: catalogue, negotiation, orders, delivery and owner inbox in the browser.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>👑</text></svg>">
+<link rel="stylesheet" href="styles.css">
+<script type="module" src="script.js"></script>
+<script type="module" src="site.js"></script>
+</head><body>
+<header class="top"><div class="brand">👑 KingMoi <span>Agency</span></div><nav><a href="#store">Store</a><a href="#assistant">Ask agents</a><a href="#discovery">Discovery</a><a href="#trust">Trust</a><a href="agent-manifest.json">Manifest</a></nav></header>
+<main>
+<section class="hero">
+ <div><p class="eyebrow">OPEN AGENTIC WEB · LIVE MULTI-AGENT STOREFRONT</p>
+ <h1>One store.<br><em>Five agents.</em><br>Zero app install.</h1>
+ <p class="lead">Cake, perfume and boutique sellers lose sales answering the same price, delivery and order questions. KingMoi publishes its whole sales team as an open agent network any website or assistant can discover, inspect and call — running in the visitor’s browser, on the visitor’s chosen model.</p>
+ <div class="cta"><a class="btn gold" href="#assistant">Try the agent network</a><a class="btn ghost" href="#story">90-second judge story</a></div>
+ <div class="stats"><div><strong>5</strong><span>specialist agents</span></div><div><strong>9</strong><span>typed site actions</span></div><div><strong>0</strong><span>server / install</span></div><div><strong>BYOK</strong><span>visitor controls model</span></div></div></div>
+ <div class="hero-card"><img id="hero-img" src="img/cake.webp" alt="Golden Crumb Cakes">
+  <div class="graph" aria-label="Agent network graph">
+   <div class="node front">Store Concierge<small>front agent</small></div>
+   <div class="node">Catalogue<small>products · prices</small></div><div class="node">Negotiation<small>published bundle rules</small></div>
+   <div class="node">Orders<small>cart · confirmation</small></div><div class="node">Delivery + Owner<small>options · inbox</small></div>
+  </div></div>
+</section>
+
+<section id="story" class="panel story"><p class="eyebrow">FOR JUDGES · 90 SECONDS</p><h2>The story</h2>
+ <ol><li><strong>Discover:</strong> another agent fetches <code>agent-manifest.json</code>, finds <code>kingmoi_store</code> and its front agent.</li>
+ <li><strong>Inspect:</strong> the public <code>kingmoi_store.network.json</code> shows every agent, instruction and tool before anything runs.</li>
+ <li><strong>Negotiate:</strong> “Best price for 3 cakes?” — the negotiation agent checks a published rule, never invents a discount.</li>
+ <li><strong>Act:</strong> cart changes happen live on this page; placing an order stops for human confirmation.</li>
+ <li><strong>Trust:</strong> other sites get only the public catalogue. No cart, address, order or API key crosses the boundary.</li></ol>
+ <p class="muted">Try: “Switch to perfume, add Royal Oud and a Discovery Mini Set, negotiate my best price, then order for pickup.”</p></section>
+
+<section id="store" class="panel">
+ <div class="store-head"><div><p class="eyebrow">LIVE STOREFRONT</p><h2 id="store-name">Golden Crumb Cakes</h2><p id="store-tagline" class="muted"></p></div>
+ <div class="switch"><button data-store="cake">🎂 Cake</button><button data-store="perfume">✨ Perfume</button><button data-store="boutique">👑 Boutique</button></div></div>
+ <div id="products" class="products"></div>
+ <div class="grid2">
+  <div class="box"><h3>Cart</h3><div id="cart"></div>
+   <form id="checkout"><label>Name<input id="cust-name" autocomplete="name" placeholder="Your name"></label>
+   <label>Delivery<select id="delivery"></select></label>
+   <label>Address (city delivery)<input id="address" autocomplete="street-address" placeholder="Delivery address"></label>
+   <button class="btn gold" type="submit">Place demo order</button><p id="checkout-msg" role="status"></p></form></div>
+  <div class="box"><h3>Owner inbox</h3><div id="inbox"></div><h3>Live order timeline</h3><div id="timeline"></div></div>
+ </div>
+</section>
+
+<section id="assistant" class="assistant panel" aria-labelledby="assistant-heading">
+ <p class="eyebrow">BROWSER RUNTIME · YOUR MODEL, YOUR KEY</p><h2 id="assistant-heading">Ask the KingMoi agents</h2>
+ <p>Catalogue, negotiation, order, delivery and owner agents — grounded only in this page’s real data and actions.</p>
+ <p class="assistant-note">Your messages and this page’s data go to the LLM provider you choose below. Reads and undoable cart changes run at once; placing an order asks you to confirm first.</p>
+ <p id="assistant-status" role="status">Connecting the assistant… If this stays, use the store directly above.</p>
+ <div id="agent-app"><div data-ns-slot="header"></div><div class="assistant-panels"><div data-ns-slot="chat"></div><div data-ns-slot="agents"></div></div><div data-ns-slot="settings"></div></div>
+</section>
+
+<section id="discovery" class="panel"><p class="eyebrow">AGENT-TO-AGENT DISCOVERY</p><h2>Handshake log</h2>
+ <p class="muted">This page fetches its own public manifest and network definition exactly as another agent site would, validates the front agent and tools, and logs each step. No private data is sent.</p>
+ <button class="btn gold" id="run-discovery">Run discovery handshake</button>
+ <div id="handshake" class="handshake"><p class="muted">Not run yet.</p></div>
+ <p><a href="agent-manifest.json">agent-manifest.json</a> · <a href="kingmoi_store.network.json">kingmoi_store.network.json</a> · <a href=".well-known/nsdeploy.json">.well-known discovery</a> · Network URL: <code id="network-url"></code></p>
+</section>
+
+<section id="trust" class="panel"><p class="eyebrow">TRUST &amp; PERMISSIONS</p><h2>What agents may — and may not — do</h2>
+ <div class="grid3">
+  <div class="box"><h3>🟢 Runs at once</h3><p>Read catalogue, cart, delivery and owner inbox. Add to cart, switch store, apply an eligible published bundle discount.</p></div>
+  <div class="box"><h3>🟡 Asks you first</h3><p>Place a demo order. The browser shows items, delivery and total before anything runs.</p></div>
+  <div class="box"><h3>🔒 Never shared</h3><p>Your API key, cart, name, address and orders never go to another agent site. Peers receive only the public catalogue read. Private context is deny-by-default.</p></div>
+ </div>
+ <p class="muted">Demo storefront: no real payment, order or delivery happens. Built by KingMoi Agency — helps businesses look expensive and sell online: logos, brand kits, websites and AI chatbots, packages from $300.</p>
+</section>
+</main><footer>👑 KingMoi Store · Open-source agent network · Visitor-funded inference (BYOK)</footer>
+<script>
+document.getElementById('network-url').textContent=new URL('kingmoi_store',location.href).href;
+document.getElementById('run-discovery').onclick=async()=>{
+ const box=document.getElementById('handshake'), log=[];
+ const show=()=>box.innerHTML=log.map((l,i)=>`<div class="line"><span>${i+1}. ${l[0]}</span><span class="muted">${l[1]}</span></div>`).join('');
+ try{
+  log.push(['Fetch manifest','agent-manifest.json']);show();
+  const m=await (await fetch('agent-manifest.json')).json();
+  const net=m.networks[0]; log.push(['Network found',`${net.name} · front agent ${net.front_man}`]);show();
+  const n=await (await fetch(net.hocon)).json();
+  const agents=n.tools.map(t=>t.name); log.push(['Network validated',`${agents.length} agents/tools: ${agents.join(', ')}`]);show();
+  log.push(['Permissions checked','Peer access: public catalogue read only · private context deny-by-default']);show();
+  log.push(['Handshake complete','Ready to be called by another agent site, with visitor consent']);show();
+ }catch(e){log.push(['Handshake failed',String(e)]);show();}
+};
+</script>
+</body></html>

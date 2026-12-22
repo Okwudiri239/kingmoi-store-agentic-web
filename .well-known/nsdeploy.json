@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "kingmoi_store",
+      "front_man": "store_concierge",
+      "aliases": [
+        "kingmoi_store",
+        "store_concierge"
+      ],
+      "url": "kingmoi_store"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

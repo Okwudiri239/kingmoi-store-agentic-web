@@ -1,0 +1,87 @@
+{
+  "brand": "KingMoi Store Assistant",
+  "networks": [
+    {
+      "name": "kingmoi_store",
+      "front_man": "store_concierge",
+      "hocon": "./kingmoi_store.network.json",
+      "description": "KingMoi Store: a discoverable multi-agent storefront for cake, perfume and boutique sellers \u2014 catalogue, negotiation, orders, delivery and owner inbox in the browser.",
+      "tags": [
+        "agentified-website",
+        "commerce",
+        "multi-agent"
+      ],
+      "sample_queries": [
+        "What cakes do you sell and what are the prices?",
+        "Switch to perfume and add Royal Oud Intense and a Discovery Mini Set to my cart.",
+        "What is my best bundle price? Apply it if I qualify.",
+        "Order my cart for pickup. My name is Ada.",
+        "What orders has the owner received, and what can other agent sites access?",
+        "Can you take my card payment and track my real delivery?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Local agents and page-local actions only. Other sites may call this network and receive only the public catalogue read."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "kingmoi_store",
+    "front_man": "store_concierge",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#8a6408"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "kingmoi_store",
+        "front_man": "store_concierge",
+        "aliases": [
+          "kingmoi_store",
+          "store_concierge"
+        ],
+        "url": "kingmoi_store"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_store_state",
+      "switch_store",
+      "add_to_cart",
+      "set_cart_quantities",
+      "place_demo_order",
+      "negotiate_bundle",
+      "apply_bundle_discount",
+      "get_trust_policy",
+      "get_owner_inbox"
+    ]
+  }
+}
